@@ -2,6 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { SmartLink } from "@/components/ui/SmartLink";
 
 const heroVariants = cva(
   "relative w-full overflow-hidden",
@@ -111,7 +112,7 @@ export function HeroSection({
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               {primaryCTA && (
                 <Button intent="primary" size="lg" asChild>
-                  <a href={primaryHref}>{primaryCTA}</a>
+                  <SmartLink href={primaryHref ?? "/contact"}>{primaryCTA}</SmartLink>
                 </Button>
               )}
               {secondaryCTA && (
@@ -120,7 +121,7 @@ export function HeroSection({
                   size="lg"
                   asChild
                 >
-                  <a href={secondaryHref}>{secondaryCTA}</a>
+                  <SmartLink href={secondaryHref ?? "/"}>{secondaryCTA}</SmartLink>
                 </Button>
               )}
             </div>

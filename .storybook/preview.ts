@@ -1,4 +1,7 @@
 import type { Preview } from "@storybook/nextjs-vite";
+import { createElement } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import en from "../src/messages/en.json";
 import "../src/app/globals.css";
 
 const preview: Preview = {
@@ -36,7 +39,8 @@ const preview: Preview = {
     (Story, context) => {
       const theme = context.globals.theme || "dark";
       document.documentElement.classList.toggle("dark", theme === "dark");
-      return Story();
+      // Components use locale-aware links (next-intl), which need an intl context
+      return createElement(NextIntlClientProvider, { locale: "en", messages: en }, createElement(Story));
     },
   ],
 };

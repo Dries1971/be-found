@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { SmartLink } from "@/components/ui/SmartLink";
 
 const ctaVariants = cva(
   "w-full py-16 sm:py-20 lg:py-24",
@@ -86,7 +87,7 @@ export function CTASection({
               size="lg"
               asChild
             >
-              <a href={buttonHref}>{buttonText}</a>
+              <SmartLink href={buttonHref}>{buttonText}</SmartLink>
             </Button>
           </div>
 

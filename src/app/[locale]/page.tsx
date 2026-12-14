@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Search, FileText, CheckCircle, Settings } from "lucide-react";
+import {
+  Layers,
+  ClipboardList,
+  RefreshCw,
+  Rocket,
+  MessageSquare,
+  Search,
+  Languages,
+  Bot,
+  ArrowRight,
+} from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { LandingLayout } from "@/components/layouts/LandingLayout";
 import { JsonLd } from "@/components/schema/JsonLd";
 import { generateBreadcrumbs, entityIds } from "@/lib/schema";
 import { generatePageMetadata } from "@/lib/metadata";
-import {
-  HeroSection,
-  AuthorityBar,
-  ProblemSolution,
-  EcosystemSection,
-  ServiceGrid,
-  DataShowcase,
-  TeamSection,
-  CTASection,
-} from "@/components/sections";
-
+import { HeroSection, ServiceGrid, TeamSection, CTASection } from "@/components/sections";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { AnalyzeTeaser } from "@/components/analyze/AnalyzeTeaser";
+import { Section } from "@/components/agency/Section";
+import { PackageCards } from "@/components/agency/PackageCards";
+import { ProcessSteps } from "@/components/agency/ProcessSteps";
 
 import type { Locale } from "@/i18n/routing";
 
@@ -27,180 +30,121 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: locale as Locale, namespace: "home" });
+  const t = await getTranslations({ locale: locale as Locale, namespace: "agency" });
   return generatePageMetadata({
     locale,
     path: "/",
-    title: "Be-Found.online — GEO & AI Visibility Authority Hub",
-    description: t("hero_description"),
+    title: t("home_meta_title"),
+    description: t("home_meta_description"),
   });
 }
 
-export default async function Home() {
-  const t = await getTranslations("home");
+export default async function Home({ params }: PageProps) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as Locale, namespace: "agency" });
 
   const homeSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Be-Found.online — GEO & AI Visibility Authority Hub",
-    description: t("hero_description"),
+    name: t("home_meta_title"),
+    description: t("home_meta_description"),
     url: "https://be-found.online",
-    datePublished: "2026-02-17",
-    dateModified: "2026-02-17",
+    dateModified: "2026-12-14",
     isPartOf: { "@id": entityIds.website },
     about: { "@id": entityIds.organization },
     breadcrumb: generateBreadcrumbs([{ name: "Home" }]),
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1", "section > div > p"],
-    },
   };
 
   return (
     <LandingLayout>
       <JsonLd data={homeSchema} />
-      {/* 1. Hero */}
+
       <HeroSection
-        variant="featured"
-        badge={t("hero_badge")}
-        headline={t("hero_headline")}
-        headlineHighlight={t("hero_highlight")}
-        description={t("hero_description")}
-        primaryCTA={t("cta_button")}
+        variant="dark"
+        badge={t("home_badge")}
+        headline={t("home_headline")}
+        headlineHighlight={t("home_highlight")}
+        description={t("home_description")}
+        primaryCTA={t("nav_cta")}
         primaryHref="/contact"
-        secondaryCTA={t("data_cta")}
-        secondaryHref="/services"
+        secondaryCTA={t("home_cta_secondary")}
+        secondaryHref="/cases/aelycia"
       />
 
-      {/* 2. Authority bar */}
-      <AuthorityBar
-        metrics={[
-          { value: t("authority_since") },
-          { value: t("authority_blogs") },
-          { value: t("authority_scores") },
-          { value: t("authority_clients") },
-        ]}
-      />
-
-      {/* Free AI visibility check */}
-      <AnalyzeTeaser />
-
-      {/* 3. Problem / Solution */}
       <FadeIn animation="fade-in-up">
-      <ProblemSolution
-        problemBadge={t("problem_badge")}
-        problemStat={t("problem_stat")}
-        problemStatLabel={t("problem_stat_label")}
-        problemHeadline={t("problem_headline")}
-        problemDescription={t("problem_description")}
-        solutionBadge={t("solution_badge")}
-        solutionStat={t("solution_stat")}
-        solutionStatLabel={t("solution_stat_label")}
-        solutionHeadline={t("solution_headline")}
-        solutionDescription={t("solution_description")}
-      />
+        <ServiceGrid
+          title={t("situations_title")}
+          subtitle={t("situations_subtitle")}
+          linkLabel={t("learn_more")}
+          services={[
+            { name: t("sit_1_name"), description: t("sit_1_desc"), icon: <Layers className="h-5 w-5" />, href: "/webshops/wholesale" },
+            { name: t("sit_2_name"), description: t("sit_2_desc"), icon: <ClipboardList className="h-5 w-5" />, href: "/webshops/b2b" },
+            { name: t("sit_3_name"), description: t("sit_3_desc"), icon: <RefreshCw className="h-5 w-5" />, href: "/webshops#migration" },
+            { name: t("sit_4_name"), description: t("sit_4_desc"), icon: <Rocket className="h-5 w-5" />, href: "/webshops" },
+          ]}
+        />
       </FadeIn>
 
-      {/* 4. Ecosystem — Bloffee + GEO-Score */}
-      <FadeIn animation="fade-in-up" delay={100}>
-      <EcosystemSection
-        title={t("ecosystem_title")}
-        subtitle={t("ecosystem_subtitle")}
-        products={[
-          {
-            name: t("bloffee_name"),
-            badge: t("bloffee_badge"),
-            description: t("bloffee_description"),
-            metrics: [
-              { label: t("bloffee_metric_blogs_label"), value: t("bloffee_metric_blogs") },
-              { label: t("bloffee_metric_languages_label"), value: t("bloffee_metric_languages") },
-              { label: t("bloffee_metric_geo_label"), value: t("bloffee_metric_geo") },
-              { label: t("bloffee_metric_cited_label"), value: t("bloffee_metric_cited") },
-            ],
-            ctaText: t("bloffee_cta"),
-            ctaHref: "https://bloffee.com",
-          },
-          {
-            name: t("geoscore_name"),
-            badge: t("geoscore_badge"),
-            description: t("geoscore_description"),
-            metrics: [
-              { label: t("geoscore_metric_scores_label"), value: t("geoscore_metric_scores") },
-              { label: t("geoscore_metric_median_label"), value: t("geoscore_metric_median") },
-              { label: t("geoscore_metric_range_label"), value: t("geoscore_metric_range") },
-              { label: t("geoscore_metric_metrics_label"), value: t("geoscore_metric_metrics") },
-            ],
-            ctaText: t("geoscore_cta"),
-            ctaHref: "https://geo-score.online",
-          },
-        ]}
-      />
+      {/* Main offer */}
+      <Section muted>
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <p className="text-sm font-semibold uppercase tracking-wide text-gold">{t("hero_offer_badge")}</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{t("hero_offer_title")}</h2>
+          <p className="mt-4 text-lg leading-relaxed text-foreground-muted">{t("hero_offer_description")}</p>
+          <Link
+            href="/webshops/wholesale"
+            className="mt-8 inline-flex items-center gap-2 rounded-[var(--radius-md)] bg-gold px-6 py-3 font-semibold text-midnight hover:bg-gold-hover"
+          >
+            {t("hero_offer_cta")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </Section>
+
+      <Section title={t("packages_title")} subtitle={t("packages_subtitle")}>
+        <PackageCards locale={locale} />
+        <p className="mt-8 text-center">
+          <Link href="/pricing" className="font-medium text-gold hover:underline">
+            {t("packages_all")} →
+          </Link>
+        </p>
+      </Section>
+
+      <FadeIn animation="fade-in-up">
+        <ServiceGrid
+          title={t("ai_title")}
+          subtitle={t("ai_subtitle")}
+          services={[
+            { name: t("ai_manage_name"), description: t("ai_manage_desc"), icon: <MessageSquare className="h-5 w-5" /> },
+            { name: t("ai_found_name"), description: t("ai_found_desc"), icon: <Search className="h-5 w-5" /> },
+            { name: t("ai_content_name"), description: t("ai_content_desc"), icon: <Languages className="h-5 w-5" /> },
+            { name: t("ai_service_name"), description: t("ai_service_desc"), icon: <Bot className="h-5 w-5" /> },
+          ]}
+        />
       </FadeIn>
 
-      {/* 5. Services */}
-      <FadeIn animation="fade-in-up">
-      <ServiceGrid
-        title={t("services_title")}
-        subtitle={t("services_subtitle")}
-        services={[
-          {
-            name: t("service_geo_name"),
-            description: t("service_geo_description"),
-            icon: <Search size={20} />,
-          },
-          {
-            name: t("service_ai_content_name"),
-            description: t("service_ai_content_description"),
-            icon: <FileText size={20} />,
-          },
-          {
-            name: t("service_geo_audit_name"),
-            description: t("service_geo_audit_description"),
-            icon: <CheckCircle size={20} />,
-          },
-          {
-            name: t("service_seo_name"),
-            description: t("service_seo_description"),
-            icon: <Settings size={20} />,
-          },
-        ]}
-      />
-      </FadeIn>
+      {/* Case teaser */}
+      <Section muted>
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="rounded-[var(--radius-lg)] border border-gold/40 bg-background p-8 sm:p-10">
+            <p className="text-sm font-semibold uppercase tracking-wide text-gold">{t("case_badge")}</p>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">{t("case_title")}</h2>
+            <p className="mt-4 leading-relaxed text-foreground-muted">{t("case_description")}</p>
+            <Link href="/cases/aelycia" className="mt-6 inline-flex items-center gap-2 font-semibold text-gold hover:underline">
+              {t("case_cta")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </Section>
 
-      {/* 6. Data showcase */}
-      <FadeIn animation="fade-in-up">
-      <DataShowcase
-        title={t("data_title")}
-        subtitle={t("data_subtitle")}
-        highlights={[
-          {
-            value: t("data_zero_click_value"),
-            label: t("data_zero_click_label"),
-            description: t("data_zero_click_description"),
-          },
-          {
-            value: t("data_conversion_value"),
-            label: t("data_conversion_label"),
-            description: t("data_conversion_description"),
-          },
-          {
-            value: t("data_scores_value"),
-            label: t("data_scores_label"),
-            description: t("data_scores_description"),
-          },
-          {
-            value: t("data_median_value"),
-            label: t("data_median_label"),
-            description: t("data_median_description"),
-          },
-        ]}
-        ctaText={t("data_cta")}
-        ctaHref="/analyze"
-      />
-      </FadeIn>
+      <Section title={t("process_title")} subtitle={t("process_subtitle")}>
+        <ProcessSteps locale={locale} limit={4} />
+        <p className="mt-8 text-center">
+          <Link href="/how-we-work" className="font-medium text-gold hover:underline">
+            {t("process_cta")} →
+          </Link>
+        </p>
+      </Section>
 
-      {/* 7. Team */}
-      <FadeIn animation="fade-in-up">
       <TeamSection
         title={t("team_title")}
         subtitle={t("team_subtitle")}
@@ -218,19 +162,14 @@ export default async function Home() {
           },
         ]}
       />
-      </FadeIn>
 
-      {/* 8. Final CTA */}
-      <FadeIn animation="scale-in">
       <CTASection
         variant="audit"
         headline={t("cta_headline")}
         description={t("cta_description")}
         buttonText={t("cta_button")}
         buttonHref="/contact"
-        subtext={t("cta_subtext")}
       />
-      </FadeIn>
     </LandingLayout>
   );
 }

@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 
-type NavKey = "home" | "about" | "services" | "products" | "analyze" | "blog" | "faq" | "pricing" | "contact";
+type NavKey = "nav_webshops" | "nav_wholesale" | "nav_process" | "nav_case" | "nav_pricing";
 
 interface NavItem {
   key: NavKey;
@@ -18,14 +18,11 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { key: "home", href: "/" },
-  { key: "about", href: "/about" },
-  { key: "services", href: "/services" },
-  { key: "products", href: "/products/bloffee" },
-  { key: "analyze", href: "/analyze" },
-  { key: "faq", href: "/faq" },
-  { key: "pricing", href: "/pricing" },
-  { key: "contact", href: "/contact" },
+  { key: "nav_webshops", href: "/webshops" },
+  { key: "nav_wholesale", href: "/webshops/wholesale" },
+  { key: "nav_process", href: "/how-we-work" },
+  { key: "nav_case", href: "/cases/aelycia" },
+  { key: "nav_pricing", href: "/pricing" },
 ];
 
 const noopSubscribe = () => () => {};
@@ -36,7 +33,8 @@ function useIsClient() {
 }
 
 export function MobileMenu() {
-  const t = useTranslations("nav");
+  const t = useTranslations("agency");
+  const tNav = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const isClient = useIsClient();
@@ -133,7 +131,7 @@ export function MobileMenu() {
             >
               {/* Close button inside panel */}
               <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                <span className="text-sm font-semibold text-foreground">{t("menu")}</span>
+                <span className="text-sm font-semibold text-foreground">{tNav("menu")}</span>
                 <button
                   type="button"
                   onClick={close}
@@ -195,6 +193,16 @@ export function MobileMenu() {
                   </li>
                 ))}
               </ul>
+
+              <div className="px-4">
+                <Link
+                  href="/contact"
+                  onClick={close}
+                  className="flex w-full items-center justify-center rounded-[var(--radius-md)] bg-gold px-4 py-3 text-sm font-semibold text-midnight hover:bg-gold-hover"
+                >
+                  {t("nav_cta")}
+                </Link>
+              </div>
 
               {/* Bottom actions */}
               <div className="absolute bottom-0 left-0 right-0 border-t border-border px-4 py-4">

@@ -26,6 +26,8 @@ export interface ServiceGridProps {
   subtitle?: string;
   /** Array of services to display */
   services: ServiceItem[];
+  /** Label for the link footer on linked cards */
+  linkLabel?: string;
   /** Additional CSS classes */
   className?: string;
 }
@@ -40,6 +42,7 @@ export function ServiceGrid({
   title,
   subtitle,
   services,
+  linkLabel = "Learn more",
   className,
 }: ServiceGridProps) {
   return (
@@ -82,7 +85,7 @@ export function ServiceGrid({
                 {service.href && (
                   <CardFooter>
                     <span className="text-sm font-medium text-gold group-hover:underline">
-                      Learn more &rarr;
+                      {linkLabel} &rarr;
                     </span>
                   </CardFooter>
                 )}

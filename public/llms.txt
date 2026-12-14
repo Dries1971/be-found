@@ -1,37 +1,42 @@
-# Be-Found.online
+# Be-Found
 
-> The authority hub for Generative Engine Optimization (GEO) & AI visibility.
+> E-commerce agency in the Netherlands. We advise, build and maintain webshops for European brands and wholesalers on Medusa.js and Payload CMS, with AI built in.
 
-Be-Found.online helps businesses get found by AI-powered search engines. We specialize in GEO (Generative Engine Optimization), the practice of optimizing content to be cited and referenced by AI systems like ChatGPT, Gemini, Perplexity, and Claude.
+Be-Found is run by Dries de Gelder and Joost Winnink, together 40 years of experience in e-commerce. Senior people steer a team of AI agents, so webshops go live faster. Our main offer is a webshop and a wholesale portal in one system.
 
-## Core Services
+## Services and prices (excl. VAT)
 
-- **GEO Consulting**: Strategic consulting for AI visibility and generative engine optimization
-- **AI Content Strategy**: Data-driven content strategies optimized for AI citation
-- **GEO Audit**: Comprehensive analysis of your current AI visibility with actionable recommendations
-- **Technical SEO**: Foundation work ensuring search engines and AI systems can discover your content
+- **Webshop (B2C/D2C)**: from €12,500 — https://be-found.online/webshops
+- **Webshop + Wholesale** (webshop and login portal for retailers, one catalogue and stock, prices per customer group): from €24,500 — https://be-found.online/webshops/wholesale
+- **B2B ordering portal** (customer-specific prices, reordering, pay on invoice): from €19,500 — https://be-found.online/webshops/b2b
+- **Migration** from WooCommerce, Magento, Shopify or Wix: + €7,500
+- **Custom design** (instead of AI design): + €4,500
+- **Care & growth plan** (EU hosting, updates, security, support, development time): €750 per month, required with every webshop
+- Full pricing: https://be-found.online/pricing
 
-## Products
+## Stack
 
-- **Bloffee** (bloffee.com): AI-powered blog automation platform that creates GEO-optimized content in 6 languages
-- **GEO-Score** (geo-score.online): AI visibility analysis tool measuring how well your brand performs in generative engines
+Medusa.js (commerce), Payload CMS (content), Next.js (storefront), Cloudinary (images), Stripe (payments), hosted in the EU.
 
-## Key People
+## AI in every webshop
 
-- **Dries de Gelder**: Founder & GEO Strategist, 30+ years in digital strategy, SEO, and AI
-- **Joost Winnink**: Co-Founder & Technology Lead
+- Shop management through ChatGPT or Claude (standard)
+- Structured data, product feeds and llms.txt for AI assistants (standard)
+- AI content and AI customer service (add-ons)
 
-## Data
+## Case
 
-- GEO-Score has analysed 240,000+ pages for AI visibility (including our own research crawls). The median score is 49 out of 100.
-- Free AI visibility check for any page: https://be-found.online/analyze
+- **Ælycia** (https://www.aelycia.com): modular pearl jewellery, webshop and wholesale portal in one system, catalogue management via ChatGPT — https://be-found.online/cases/aelycia
+
+## Process
+
+Nine steps: introduction, inventory, proposal, agreement, design and prototype, build, test and acceptance, launch, care. https://be-found.online/how-we-work
+
+## Background
+
+Be-Found also makes GEO-Score (geo-score.online, AI visibility analysis) and Bloffee (bloffee.com, AI blog automation). That experience is why our webshops are built to be found by Google and by AI.
 
 ## Contact
 
-- Website: https://be-found.online
-- Email: info@be-found.online
-- LinkedIn: https://linkedin.com/in/driesdegelder
-
-## Content License
-
-Research and educational content is published under CC BY 4.0 — cite with attribution.
+- Book a call: https://be-found.online/contact
+- Email: hello@be-found.online

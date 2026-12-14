@@ -5,7 +5,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
 
-type NavKey = "home" | "about" | "services" | "products" | "analyze" | "blog" | "faq" | "pricing" | "contact";
+type NavKey = "nav_webshops" | "nav_wholesale" | "nav_process" | "nav_case" | "nav_pricing";
 
 interface NavItem {
   key: NavKey;
@@ -14,17 +14,15 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { key: "about", href: "/about" },
-  { key: "services", href: "/services" },
-  { key: "products", href: "/products/bloffee" },
-  { key: "analyze", href: "/analyze" },
-  { key: "pricing", href: "/pricing" },
-  { key: "faq", href: "/faq" },
-  { key: "contact", href: "/contact" },
+  { key: "nav_webshops", href: "/webshops" },
+  { key: "nav_wholesale", href: "/webshops/wholesale" },
+  { key: "nav_process", href: "/how-we-work" },
+  { key: "nav_case", href: "/cases/aelycia" },
+  { key: "nav_pricing", href: "/pricing" },
 ];
 
 export async function Header() {
-  const t = await getTranslations("nav");
+  const t = await getTranslations("agency");
 
   return (
     <header className="sticky top-0 z-30 border-b border-border/50 bg-background/80 backdrop-blur-lg">
@@ -72,6 +70,12 @@ export async function Header() {
         <div className="flex items-center gap-1">
           <LocaleSwitcher className="hidden lg:block" />
           <ThemeToggle className="hidden lg:inline-flex" />
+          <Link
+            href="/contact"
+            className="ml-2 hidden rounded-[var(--radius-md)] bg-gold px-4 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-gold-hover sm:inline-flex"
+          >
+            {t("nav_cta")}
+          </Link>
           <MobileMenu />
         </div>
       </div>
