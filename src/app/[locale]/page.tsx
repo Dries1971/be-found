@@ -12,9 +12,7 @@ import {
   EcosystemSection,
   ServiceGrid,
   DataShowcase,
-  TestimonialSection,
   TeamSection,
-  LatestInsights,
   CTASection,
 } from "@/components/sections";
 
@@ -201,35 +199,7 @@ export default async function Home() {
       />
       </FadeIn>
 
-      {/* 7. Social proof — Testimonials */}
-      <FadeIn animation="fade-in-up">
-      <TestimonialSection
-        title={t("testimonials_title")}
-        subtitle={t("testimonials_subtitle")}
-        testimonials={[
-          {
-            quote: "Be-Found transformed our AI visibility. We went from invisible to cited in ChatGPT within 3 months.",
-            author: "Marketing Director",
-            title: "Head of Digital",
-            company: "European SaaS Company",
-          },
-          {
-            quote: "The GEO audit revealed blind spots we never knew existed. Our organic traffic from AI referrals tripled.",
-            author: "CEO",
-            title: "Chief Executive",
-            company: "Tech Startup",
-          },
-          {
-            quote: "Finally, a team that understands AI search. Their data-driven approach delivered measurable results.",
-            author: "Growth Lead",
-            title: "VP Growth",
-            company: "Digital Agency",
-          },
-        ]}
-      />
-      </FadeIn>
-
-      {/* 8. Team */}
+      {/* 7. Team */}
       <FadeIn animation="fade-in-up">
       <TeamSection
         title={t("team_title")}
@@ -250,43 +220,7 @@ export default async function Home() {
       />
       </FadeIn>
 
-      {/* 9. Latest insights — mock data for Phase 1 */}
-      <FadeIn animation="fade-in-up">
-      <LatestInsights
-        title={t("insights_title")}
-        subtitle={t("insights_subtitle")}
-        posts={[
-          {
-            title: "What Is GEO? The Complete Guide to Generative Engine Optimization",
-            excerpt: "Everything you need to know about optimizing for AI-powered search engines in 2026.",
-            href: "https://cited.be-found.online/what-is-geo",
-            publishedAt: "2026-02-01",
-            readingTime: 12,
-            tags: ["GEO"],
-          },
-          {
-            title: "AI Citations vs Backlinks: Why Being Cited Matters More Than Ever",
-            excerpt: "How AI citation signals are replacing traditional link authority in search rankings.",
-            href: "https://cited.be-found.online/ai-citations-vs-backlinks",
-            publishedAt: "2026-01-25",
-            readingTime: 8,
-            tags: ["Research"],
-          },
-          {
-            title: "GEO Score Methodology: How We Measure AI Visibility",
-            excerpt: "A deep dive into the scoring methodology behind our GEO-Score analysis tool.",
-            href: "https://cited.be-found.online/geo-score-methodology",
-            publishedAt: "2026-01-18",
-            readingTime: 10,
-            tags: ["Data"],
-          },
-        ]}
-        viewAllHref="https://cited.be-found.online"
-        viewAllText={t("insights_view_all")}
-      />
-      </FadeIn>
-
-      {/* 10. Final CTA */}
+      {/* 8. Final CTA */}
       <FadeIn animation="scale-in">
       <CTASection
         variant="audit"
