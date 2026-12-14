@@ -121,10 +121,6 @@ export default async function ServicesPage() {
               values: [t("comparison_val_seo_content"), t("comparison_val_geo_content")],
             },
             {
-              label: t("comparison_row_speed"),
-              values: [t("comparison_val_seo_speed"), t("comparison_val_geo_speed")],
-            },
-            {
               label: t("comparison_row_future"),
               values: [t("comparison_val_seo_future"), t("comparison_val_geo_future")],
             },

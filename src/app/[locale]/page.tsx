@@ -126,7 +126,7 @@ export default async function Home() {
             description: t("geoscore_description"),
             metrics: [
               { label: t("geoscore_metric_scores_label"), value: t("geoscore_metric_scores") },
-              { label: t("geoscore_metric_countries_label"), value: t("geoscore_metric_countries") },
+              { label: t("geoscore_metric_median_label"), value: t("geoscore_metric_median") },
               { label: t("geoscore_metric_range_label"), value: t("geoscore_metric_range") },
               { label: t("geoscore_metric_metrics_label"), value: t("geoscore_metric_metrics") },
             ],
@@ -189,13 +189,13 @@ export default async function Home() {
             description: t("data_scores_description"),
           },
           {
-            value: t("data_countries_value"),
-            label: t("data_countries_label"),
-            description: t("data_countries_description"),
+            value: t("data_median_value"),
+            label: t("data_median_label"),
+            description: t("data_median_description"),
           },
         ]}
         ctaText={t("data_cta")}
-        ctaHref="/services"
+        ctaHref="/analyze"
       />
       </FadeIn>
 

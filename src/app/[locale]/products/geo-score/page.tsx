@@ -111,7 +111,7 @@ export default async function GeoScorePage() {
         <StatGrid
           stats={[
             { value: t("geoscore_stat_scores"), label: t("geoscore_stat_scores_label") },
-            { value: t("geoscore_stat_countries"), label: t("geoscore_stat_countries_label") },
+            { value: t("geoscore_stat_median"), label: t("geoscore_stat_median_label") },
             { value: t("geoscore_stat_range"), label: t("geoscore_stat_range_label") },
           ]}
           columns={3}

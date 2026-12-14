@@ -21,13 +21,10 @@ Be-Found.online helps businesses get found by AI-powered search engines. We spec
 - **Dries de Gelder**: Founder & GEO Strategist, 30+ years in digital strategy, SEO, and AI
 - **Joost Winnink**: Co-Founder & Technology Lead
 
-## Research & Data
+## Data
 
-Be-Found publishes original research on GEO and AI visibility at cited.be-found.online, including:
-- GEO statistics and benchmarks
-- AI citation analysis
-- Generative engine optimization methodology
-- GEO-Score scoring methodology
+- GEO-Score has analysed 240,000+ pages for AI visibility (including our own research crawls). The median score is 49 out of 100.
+- Free AI visibility check for any page: https://be-found.online/analyze
 
 ## Contact
 
