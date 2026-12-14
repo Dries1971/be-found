@@ -23,7 +23,6 @@ const navItems: NavItem[] = [
   { key: "services", href: "/services" },
   { key: "products", href: "/products/bloffee" },
   { key: "analyze", href: "/analyze" },
-  { key: "blog", href: "https://cited.be-found.online", external: true },
   { key: "faq", href: "/faq" },
   { key: "pricing", href: "/pricing" },
   { key: "contact", href: "/contact" },

@@ -45,7 +45,6 @@ export async function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-foreground">{t("resources")}</h3>
             <ul className="mt-4 space-y-3">
-              <FooterExternalLink href="https://cited.be-found.online">{t("blog")}</FooterExternalLink>
               <FooterExternalLink href="https://bloffee.com">Bloffee.com</FooterExternalLink>
               <FooterExternalLink href="https://geo-score.online">GEO-Score.online</FooterExternalLink>
             </ul>
