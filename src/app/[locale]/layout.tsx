@@ -26,11 +26,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Be-Found.online — GEO & AI Visibility Authority Hub",
+    default: "Be-Found — E-commerce agency for webshops that get found",
     template: "%s | Be-Found.online",
   },
   description:
-    "Expert guidance on Generative Engine Optimization (GEO) and AI visibility. Helping businesses get found by AI-powered search engines.",
+    "We advise, build and maintain webshops for European brands and wholesalers on Medusa.js and Payload CMS. Webshop and wholesale in one system.",
   metadataBase: new URL("https://be-found.online"),
   icons: {
     icon: [

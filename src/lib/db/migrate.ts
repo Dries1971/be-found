@@ -48,6 +48,30 @@ async function migrate() {
   `;
   console.log("  ✓ contact_submissions table");
 
+  // Webshop leads from /contact (also created lazily by /api/leads)
+  await sql`
+    CREATE TABLE IF NOT EXISTS leads (
+      id SERIAL PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT,
+      company TEXT NOT NULL,
+      shop_url TEXT,
+      project TEXT NOT NULL,
+      platform TEXT NOT NULL,
+      budget TEXT NOT NULL,
+      timing TEXT NOT NULL,
+      message TEXT,
+      locale TEXT NOT NULL DEFAULT 'en',
+      source_path TEXT,
+      score TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'new',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `;
+  await sql`CREATE INDEX IF NOT EXISTS idx_leads_status ON leads (status)`;
+  console.log("  ✓ leads table");
+
   // Index on subscriber email for fast lookups
   await sql`
     CREATE INDEX IF NOT EXISTS idx_subscribers_email ON subscribers (email)

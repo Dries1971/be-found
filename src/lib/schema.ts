@@ -30,14 +30,18 @@ export function generateOrganization(): Organization {
       height: "512",
     },
     description:
-      "The authority hub for Generative Engine Optimization (GEO) & AI visibility. Parent brand of Bloffee and GEO-Score.",
-    foundingDate: "1996",
+      "E-commerce agency: we advise, build and maintain webshops on Medusa.js and Payload CMS for European brands and wholesalers. Also the maker of Bloffee and GEO-Score.",
     founder: { "@id": entityIds.personDries },
     numberOfEmployees: {
       "@type": "QuantitativeValue",
       value: 2,
     },
     knowsAbout: [
+      "E-commerce development",
+      "Medusa.js",
+      "Payload CMS",
+      "B2B e-commerce",
+      "Wholesale ordering portals",
       "Generative Engine Optimization",
       "GEO",
       "AI SEO",
@@ -54,10 +58,10 @@ export function generateOrganization(): Organization {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      email: "info@be-found.online",
+      email: "hello@be-found.online",
       availableLanguage: ["English", "Dutch", "German"],
     },
-    areaServed: ["US", "GB", "AE", "NL", "DE"],
+    areaServed: "Europe",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "GEO & AI Visibility Services",
@@ -97,7 +101,7 @@ export function generateWebSite(): Record<string, unknown> {
     url: SITE_URL,
     name: "Be-Found.online",
     description:
-      "The authority hub for Generative Engine Optimization (GEO) & AI visibility",
+      "E-commerce agency for webshops that get found by Google and by AI",
     publisher: { "@id": entityIds.organization },
     inLanguage: ["en", "nl", "de", "fr", "es", "pt"],
     potentialAction: {

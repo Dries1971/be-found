@@ -5,6 +5,7 @@ import { FooterNewsletter } from "./FooterNewsletter";
 
 export async function Footer() {
   const t = await getTranslations("footer");
+  const tA = await getTranslations("agency");
   const locale = await getLocale();
   const year = new Date().getFullYear();
 
@@ -27,8 +28,13 @@ export async function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-foreground">{t("services_heading")}</h3>
             <ul className="mt-4 space-y-3">
-              <FooterLink href="/services">{t("all_services")}</FooterLink>
+              <FooterLink href="/webshops">{tA("nav_webshops")}</FooterLink>
+              <FooterLink href="/webshops/wholesale">{tA("nav_wholesale")}</FooterLink>
+              <FooterLink href="/webshops/b2b">{tA("b2b_badge")}</FooterLink>
+              <FooterLink href="/how-we-work">{tA("nav_process")}</FooterLink>
+              <FooterLink href="/cases/aelycia">{tA("nav_case")}: Ælycia</FooterLink>
               <FooterLink href="/pricing">{t("pricing")}</FooterLink>
+              <FooterLink href="/services">{t("all_services")}</FooterLink>
             </ul>
           </div>
 

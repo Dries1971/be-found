@@ -171,3 +171,54 @@ function escapeHtml(str: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
+/** Inbox that receives new webshop leads. Override with LEADS_NOTIFY_TO. */
+const LEADS_TO = process.env.LEADS_NOTIFY_TO ?? "hello@b-found.online";
+
+/**
+ * Send a new webshop lead to the team. Subject starts with the score so
+ * hot leads stand out in the inbox.
+ */
+export async function sendLeadNotification(lead: {
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  shopUrl: string;
+  project: string;
+  platform: string;
+  budget: string;
+  timing: string;
+  message: string;
+  locale: string;
+  sourcePath: string;
+  score: string;
+}) {
+  const mail = getTransporter();
+
+  await mail.sendMail({
+    from: FROM,
+    to: LEADS_TO,
+    replyTo: lead.email,
+    subject: `[${lead.score.toUpperCase()}] Webshop lead: ${lead.company} (${lead.project}, ${lead.budget})`,
+    text: [
+      `Score: ${lead.score}`,
+      `Project: ${lead.project}`,
+      `Budget: ${lead.budget}`,
+      `Start: ${lead.timing}`,
+      `Current platform: ${lead.platform}`,
+      "",
+      `Name: ${lead.name}`,
+      `Company: ${lead.company}`,
+      `Email: ${lead.email}`,
+      lead.phone ? `Phone: ${lead.phone}` : null,
+      lead.shopUrl ? `Website: ${lead.shopUrl}` : null,
+      `Language: ${lead.locale}`,
+      lead.sourcePath ? `Came from: ${lead.sourcePath}` : null,
+      "",
+      lead.message ? `Message:\n${lead.message}` : "No message.",
+    ]
+      .filter((line) => line !== null)
+      .join("\n"),
+  });
+}
